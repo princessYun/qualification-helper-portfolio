@@ -1,0 +1,2275 @@
+{
+  "schema_version": 1,
+  "purpose": "합성 자료의 Python/Worker 동작 대조; 실제 증거와 분리",
+  "python_versions": {
+    "temporal_policy": "temporal-1.0",
+    "search": "keyword-1.0",
+    "priority": "priority-1.0"
+  },
+  "semantic_assertions": 13,
+  "cases": [
+    {
+      "name": "publication_before",
+      "evidence": [
+        {
+          "id": "future",
+          "kind": "law",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-02-12",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전"
+      },
+      "expected": {
+        "filter": {
+          "ids": [],
+          "statuses": {
+            "future": "future"
+          },
+          "excluded": [
+            {
+              "id": "future",
+              "status": "future",
+              "reasons": [
+                "published_after_as_of"
+              ]
+            }
+          ]
+        },
+        "search": {
+          "hit_ids": [],
+          "hit_scores": []
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [],
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "name": "publication_day",
+      "evidence": [
+        {
+          "id": "today",
+          "kind": "law",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-02-11",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "today"
+          ],
+          "statuses": {
+            "today": "current"
+          },
+          "excluded": []
+        },
+        "search": {
+          "hit_ids": [
+            "today"
+          ],
+          "hit_scores": [
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [],
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "name": "effective_upcoming",
+      "evidence": [
+        {
+          "id": "upcoming",
+          "kind": "law",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-03-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "upcoming"
+          ],
+          "statuses": {
+            "upcoming": "upcoming"
+          },
+          "excluded": []
+        },
+        "search": {
+          "hit_ids": [
+            "upcoming"
+          ],
+          "hit_scores": [
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [],
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "name": "upcoming_disabled",
+      "evidence": [
+        {
+          "id": "upcoming",
+          "kind": "law",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-03-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전",
+        "include_upcoming": false
+      },
+      "expected": {
+        "filter": {
+          "ids": [],
+          "statuses": {
+            "upcoming": "upcoming"
+          },
+          "excluded": [
+            {
+              "id": "upcoming",
+              "status": "upcoming",
+              "reasons": [
+                "upcoming_disabled"
+              ]
+            }
+          ]
+        },
+        "search": {
+          "hit_ids": [],
+          "hit_scores": []
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [],
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "name": "effective_start_day",
+      "evidence": [
+        {
+          "id": "today",
+          "kind": "law",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-02-11",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "today"
+          ],
+          "statuses": {
+            "today": "current"
+          },
+          "excluded": []
+        },
+        "search": {
+          "hit_ids": [
+            "today"
+          ],
+          "hit_scores": [
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [],
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "name": "end_inclusive",
+      "evidence": [
+        {
+          "id": "inclusive",
+          "kind": "law",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": "2026-02-11",
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "inclusive"
+          ],
+          "statuses": {
+            "inclusive": "current"
+          },
+          "excluded": []
+        },
+        "search": {
+          "hit_ids": [
+            "inclusive"
+          ],
+          "hit_scores": [
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [],
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "name": "end_expired",
+      "evidence": [
+        {
+          "id": "expired",
+          "kind": "law",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": "2026-02-10",
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전"
+      },
+      "expected": {
+        "filter": {
+          "ids": [],
+          "statuses": {
+            "expired": "expired"
+          },
+          "excluded": [
+            {
+              "id": "expired",
+              "status": "expired",
+              "reasons": [
+                "outside_effective_period"
+              ]
+            }
+          ]
+        },
+        "search": {
+          "hit_ids": [],
+          "hit_scores": []
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [],
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "name": "end_exclusive",
+      "evidence": [
+        {
+          "id": "exclusive",
+          "kind": "law",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": "2026-02-11",
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "effective_end_exclusive": true
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전"
+      },
+      "expected": {
+        "filter": {
+          "ids": [],
+          "statuses": {
+            "exclusive": "expired"
+          },
+          "excluded": [
+            {
+              "id": "exclusive",
+              "status": "expired",
+              "reasons": [
+                "outside_effective_period"
+              ]
+            }
+          ]
+        },
+        "search": {
+          "hit_ids": [],
+          "hit_scores": []
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [],
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "name": "publication_unknown",
+      "evidence": [
+        {
+          "id": "unknown",
+          "kind": "law",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": null,
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전"
+      },
+      "expected": {
+        "filter": {
+          "ids": [],
+          "statuses": {
+            "unknown": "unknown"
+          },
+          "excluded": [
+            {
+              "id": "unknown",
+              "status": "unknown",
+              "reasons": [
+                "missing_publication_date"
+              ]
+            }
+          ]
+        },
+        "search": {
+          "hit_ids": [],
+          "hit_scores": []
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [
+            {
+              "qualification": "산업안전기사",
+              "category": "insufficient",
+              "evidence_ids": []
+            }
+          ],
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "name": "effective_unknown",
+      "evidence": [
+        {
+          "id": "unknown",
+          "kind": "law",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": null,
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전"
+      },
+      "expected": {
+        "filter": {
+          "ids": [],
+          "statuses": {
+            "unknown": "unknown"
+          },
+          "excluded": [
+            {
+              "id": "unknown",
+              "status": "unknown",
+              "reasons": [
+                "missing_effective_start"
+              ]
+            }
+          ]
+        },
+        "search": {
+          "hit_ids": [],
+          "hit_scores": []
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [],
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "name": "invalid_date",
+      "evidence": [
+        {
+          "id": "invalid",
+          "kind": "law",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-02-30",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전"
+      },
+      "expected": {
+        "filter": {
+          "ids": [],
+          "statuses": {
+            "invalid": "invalid"
+          },
+          "excluded": [
+            {
+              "id": "invalid",
+              "status": "invalid",
+              "reasons": [
+                "invalid_date"
+              ]
+            }
+          ]
+        },
+        "search": {
+          "hit_ids": [],
+          "hit_scores": []
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [],
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "name": "version_new_current",
+      "evidence": [
+        {
+          "id": "old",
+          "kind": "law",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "version_group": "법령:1"
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "new",
+          "kind": "law",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-02-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "version_group": "법령:1"
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "new"
+          ],
+          "statuses": {
+            "new": "current",
+            "old": "superseded"
+          },
+          "excluded": [
+            {
+              "id": "old",
+              "status": "superseded",
+              "reasons": [
+                "newer_known_effective_version"
+              ]
+            }
+          ]
+        },
+        "search": {
+          "hit_ids": [
+            "new"
+          ],
+          "hit_scores": [
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [],
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "name": "version_before_new_effect",
+      "evidence": [
+        {
+          "id": "old",
+          "kind": "law",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "version_group": "법령:1"
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "new",
+          "kind": "law",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-02-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "version_group": "법령:1"
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-01-31",
+        "query": "안전"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "new",
+            "old"
+          ],
+          "statuses": {
+            "new": "upcoming",
+            "old": "current"
+          },
+          "excluded": []
+        },
+        "search": {
+          "hit_ids": [
+            "new",
+            "old"
+          ],
+          "hit_scores": [
+            7.09861229,
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [],
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "name": "version_conflict",
+      "evidence": [
+        {
+          "id": "same1",
+          "kind": "law",
+          "title": "안전 문구 갑",
+          "text": "안전 문구 갑",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "version_group": "법령:1"
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "same2",
+          "kind": "law",
+          "title": "안전 문구 을",
+          "text": "안전 문구 을",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "version_group": "법령:1"
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전"
+      },
+      "expected": {
+        "filter": {
+          "ids": [],
+          "statuses": {
+            "same1": "unknown",
+            "same2": "unknown"
+          },
+          "excluded": [
+            {
+              "id": "same1",
+              "status": "unknown",
+              "reasons": [
+                "conflicting_current_versions"
+              ]
+            },
+            {
+              "id": "same2",
+              "status": "unknown",
+              "reasons": [
+                "conflicting_current_versions"
+              ]
+            }
+          ]
+        },
+        "search": {
+          "hit_ids": [],
+          "hit_scores": []
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [],
+          "evidence_ids": []
+        }
+      }
+    },
+    {
+      "name": "mapping_candidate",
+      "evidence": [
+        {
+          "id": "std",
+          "kind": "standard",
+          "title": "산업 안전 기준",
+          "text": "산업 안전 기준",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "law",
+          "kind": "law",
+          "title": "산업 안전 관리 변경",
+          "text": "산업 안전 관리 변경",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "change_confirmed": true
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "map",
+          "kind": "mapping",
+          "title": "안전 기준 연결",
+          "text": "안전 기준 연결",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "confirmation": "candidate",
+            "relation": "direct",
+            "standard_evidence_ids": [
+              "std"
+            ],
+            "law_evidence_ids": [
+              "law"
+            ]
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전",
+        "qualification": "산업안전기사"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "law",
+            "map",
+            "std"
+          ],
+          "statuses": {
+            "law": "current",
+            "map": "current",
+            "std": "current"
+          },
+          "excluded": []
+        },
+        "search": {
+          "hit_ids": [
+            "law",
+            "map",
+            "std"
+          ],
+          "hit_scores": [
+            7.09861229,
+            7.09861229,
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [
+            {
+              "qualification": "산업안전기사",
+              "category": "association_review",
+              "evidence_ids": [
+                "law",
+                "map",
+                "std"
+              ],
+              "confirmed_change_count": 0,
+              "upcoming_change_count": 0
+            }
+          ],
+          "insufficient": [],
+          "evidence_ids": [
+            "law",
+            "map",
+            "std"
+          ]
+        }
+      }
+    },
+    {
+      "name": "mapping_confirmed",
+      "evidence": [
+        {
+          "id": "std",
+          "kind": "standard",
+          "title": "산업 안전 기준",
+          "text": "산업 안전 기준",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "law",
+          "kind": "law",
+          "title": "산업 안전 관리 변경",
+          "text": "산업 안전 관리 변경",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "change_confirmed": true
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "map",
+          "kind": "mapping",
+          "title": "안전 기준 연결",
+          "text": "안전 기준 연결",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "confirmation": "confirmed",
+            "relation": "direct",
+            "standard_evidence_ids": [
+              "std"
+            ],
+            "law_evidence_ids": [
+              "law"
+            ]
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전",
+        "qualification": "산업안전기사"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "law",
+            "map",
+            "std"
+          ],
+          "statuses": {
+            "law": "current",
+            "map": "current",
+            "std": "current"
+          },
+          "excluded": []
+        },
+        "search": {
+          "hit_ids": [
+            "law",
+            "map",
+            "std"
+          ],
+          "hit_scores": [
+            7.09861229,
+            7.09861229,
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [
+            {
+              "qualification": "산업안전기사",
+              "category": "urgent_review",
+              "evidence_ids": [
+                "law",
+                "map",
+                "std"
+              ],
+              "confirmed_change_count": 1,
+              "upcoming_change_count": 0
+            }
+          ],
+          "insufficient": [],
+          "evidence_ids": [
+            "law",
+            "map",
+            "std"
+          ]
+        }
+      }
+    },
+    {
+      "name": "mapped_upcoming_change",
+      "evidence": [
+        {
+          "id": "std",
+          "kind": "standard",
+          "title": "산업 안전 기준",
+          "text": "산업 안전 기준",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "law",
+          "kind": "law",
+          "title": "산업 안전 관리 변경",
+          "text": "산업 안전 관리 변경",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-03-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "change_confirmed": true
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "map",
+          "kind": "mapping",
+          "title": "안전 기준 연결",
+          "text": "안전 기준 연결",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "confirmation": "confirmed",
+            "relation": "direct",
+            "standard_evidence_ids": [
+              "std"
+            ],
+            "law_evidence_ids": [
+              "law"
+            ]
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전",
+        "qualification": "산업안전기사"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "law",
+            "map",
+            "std"
+          ],
+          "statuses": {
+            "law": "upcoming",
+            "map": "upcoming",
+            "std": "current"
+          },
+          "excluded": []
+        },
+        "search": {
+          "hit_ids": [
+            "law",
+            "map",
+            "std"
+          ],
+          "hit_scores": [
+            7.09861229,
+            7.09861229,
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [
+            {
+              "qualification": "산업안전기사",
+              "category": "proactive_review",
+              "evidence_ids": [
+                "law",
+                "map",
+                "std"
+              ],
+              "confirmed_change_count": 0,
+              "upcoming_change_count": 1
+            }
+          ],
+          "insufficient": [],
+          "evidence_ids": [
+            "law",
+            "map",
+            "std"
+          ]
+        }
+      }
+    },
+    {
+      "name": "mapped_law_warning",
+      "evidence": [
+        {
+          "id": "std",
+          "kind": "standard",
+          "title": "산업 안전 기준",
+          "text": "산업 안전 기준",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "law",
+          "kind": "law",
+          "title": "산업 안전 관리 변경",
+          "text": "산업 안전 관리 변경",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": true,
+          "review_reasons": [
+            "합성 검토 경고"
+          ],
+          "metadata": {
+            "change_confirmed": true
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "map",
+          "kind": "mapping",
+          "title": "안전 기준 연결",
+          "text": "안전 기준 연결",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "confirmation": "confirmed",
+            "relation": "direct",
+            "standard_evidence_ids": [
+              "std"
+            ],
+            "law_evidence_ids": [
+              "law"
+            ]
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전",
+        "qualification": "산업안전기사"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "law",
+            "map",
+            "std"
+          ],
+          "statuses": {
+            "law": "current",
+            "map": "current",
+            "std": "current"
+          },
+          "excluded": []
+        },
+        "search": {
+          "hit_ids": [
+            "law",
+            "map",
+            "std"
+          ],
+          "hit_scores": [
+            7.09861229,
+            7.09861229,
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [
+            {
+              "qualification": "산업안전기사",
+              "category": "association_review",
+              "evidence_ids": [
+                "law",
+                "map",
+                "std"
+              ],
+              "confirmed_change_count": 0,
+              "upcoming_change_count": 0
+            }
+          ],
+          "insufficient": [],
+          "evidence_ids": [
+            "law",
+            "map",
+            "std"
+          ]
+        }
+      }
+    },
+    {
+      "name": "standard_deadline_today",
+      "evidence": [
+        {
+          "id": "std",
+          "kind": "standard",
+          "title": "안전 기준",
+          "text": "안전 기준",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "expiry",
+          "kind": "sunset",
+          "title": "안전 기준 적용기한",
+          "text": "안전 기준 적용기한",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "event_type": "standard_expiry",
+            "event_date": "2026-02-11",
+            "confirmation": "confirmed",
+            "target_evidence_ids": [
+              "std"
+            ]
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전",
+        "qualification": "산업안전기사"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "expiry",
+            "std"
+          ],
+          "statuses": {
+            "expiry": "current",
+            "std": "current"
+          },
+          "excluded": []
+        },
+        "search": {
+          "hit_ids": [
+            "expiry",
+            "std"
+          ],
+          "hit_scores": [
+            7.09861229,
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [
+            {
+              "qualification": "산업안전기사",
+              "category": "urgent_review",
+              "evidence_ids": [
+                "expiry",
+                "std"
+              ],
+              "confirmed_change_count": 0,
+              "upcoming_change_count": 0
+            }
+          ],
+          "insufficient": [],
+          "evidence_ids": [
+            "expiry",
+            "std"
+          ]
+        }
+      }
+    },
+    {
+      "name": "future_injection_baseline",
+      "evidence": [
+        {
+          "id": "std",
+          "kind": "standard",
+          "title": "산업 안전 기준",
+          "text": "산업 안전 기준",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "law",
+          "kind": "law",
+          "title": "산업 안전 관리 변경",
+          "text": "산업 안전 관리 변경",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "change_confirmed": true
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "map",
+          "kind": "mapping",
+          "title": "안전 기준 연결",
+          "text": "안전 기준 연결",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "confirmation": "confirmed",
+            "relation": "direct",
+            "standard_evidence_ids": [
+              "std"
+            ],
+            "law_evidence_ids": [
+              "law"
+            ]
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전",
+        "qualification": "산업안전기사"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "law",
+            "map",
+            "std"
+          ],
+          "statuses": {
+            "law": "current",
+            "map": "current",
+            "std": "current"
+          },
+          "excluded": []
+        },
+        "search": {
+          "hit_ids": [
+            "law",
+            "map",
+            "std"
+          ],
+          "hit_scores": [
+            7.09861229,
+            7.09861229,
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [
+            {
+              "qualification": "산업안전기사",
+              "category": "urgent_review",
+              "evidence_ids": [
+                "law",
+                "map",
+                "std"
+              ],
+              "confirmed_change_count": 1,
+              "upcoming_change_count": 0
+            }
+          ],
+          "insufficient": [],
+          "evidence_ids": [
+            "law",
+            "map",
+            "std"
+          ]
+        }
+      }
+    },
+    {
+      "name": "future_injection",
+      "evidence": [
+        {
+          "id": "std",
+          "kind": "standard",
+          "title": "산업 안전 기준",
+          "text": "산업 안전 기준",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "law",
+          "kind": "law",
+          "title": "산업 안전 관리 변경",
+          "text": "산업 안전 관리 변경",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "change_confirmed": true
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "map",
+          "kind": "mapping",
+          "title": "안전 기준 연결",
+          "text": "안전 기준 연결",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "confirmation": "confirmed",
+            "relation": "direct",
+            "standard_evidence_ids": [
+              "std"
+            ],
+            "law_evidence_ids": [
+              "law"
+            ]
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "future",
+          "kind": "law",
+          "title": "안전 안전 관리 변경",
+          "text": "안전 안전 관리 변경",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-02-12",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "change_confirmed": true
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전",
+        "qualification": "산업안전기사"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "law",
+            "map",
+            "std"
+          ],
+          "statuses": {
+            "future": "future",
+            "law": "current",
+            "map": "current",
+            "std": "current"
+          },
+          "excluded": [
+            {
+              "id": "future",
+              "status": "future",
+              "reasons": [
+                "published_after_as_of"
+              ]
+            }
+          ]
+        },
+        "search": {
+          "hit_ids": [
+            "law",
+            "map",
+            "std"
+          ],
+          "hit_scores": [
+            7.09861229,
+            7.09861229,
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [
+            {
+              "qualification": "산업안전기사",
+              "category": "urgent_review",
+              "evidence_ids": [
+                "law",
+                "map",
+                "std"
+              ],
+              "confirmed_change_count": 1,
+              "upcoming_change_count": 0
+            }
+          ],
+          "insufficient": [],
+          "evidence_ids": [
+            "law",
+            "map",
+            "std"
+          ]
+        }
+      }
+    },
+    {
+      "name": "mapping_missing_reference",
+      "evidence": [
+        {
+          "id": "std",
+          "kind": "standard",
+          "title": "산업 안전 기준",
+          "text": "산업 안전 기준",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "law",
+          "kind": "law",
+          "title": "산업 안전 관리 변경",
+          "text": "산업 안전 관리 변경",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "change_confirmed": true
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "map",
+          "kind": "mapping",
+          "title": "안전 기준 연결",
+          "text": "안전 기준 연결",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "confirmation": "confirmed",
+            "relation": "direct",
+            "standard_evidence_ids": [
+              "std"
+            ],
+            "law_evidence_ids": [
+              "missing"
+            ]
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전",
+        "qualification": "산업안전기사"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "law",
+            "std"
+          ],
+          "statuses": {
+            "law": "current",
+            "map": "unknown",
+            "std": "current"
+          },
+          "excluded": [
+            {
+              "id": "map",
+              "status": "unknown",
+              "reasons": [
+                "ineligible_or_missing_reference"
+              ]
+            }
+          ]
+        },
+        "search": {
+          "hit_ids": [
+            "std"
+          ],
+          "hit_scores": [
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [
+            {
+              "qualification": "산업안전기사",
+              "category": "insufficient",
+              "evidence_ids": [
+                "std"
+              ]
+            }
+          ],
+          "evidence_ids": [
+            "std"
+          ]
+        }
+      }
+    },
+    {
+      "name": "mapping_wrong_endpoint_kind",
+      "evidence": [
+        {
+          "id": "std",
+          "kind": "standard",
+          "title": "산업 안전 기준",
+          "text": "산업 안전 기준",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "law",
+          "kind": "law",
+          "title": "산업 안전 관리 변경",
+          "text": "산업 안전 관리 변경",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "change_confirmed": true
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "map",
+          "kind": "mapping",
+          "title": "안전 기준 연결",
+          "text": "안전 기준 연결",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "confirmation": "confirmed",
+            "relation": "direct",
+            "standard_evidence_ids": [
+              "std"
+            ],
+            "law_evidence_ids": [
+              "std"
+            ]
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전",
+        "qualification": "산업안전기사"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "law",
+            "std"
+          ],
+          "statuses": {
+            "law": "current",
+            "map": "invalid",
+            "std": "current"
+          },
+          "excluded": [
+            {
+              "id": "map",
+              "status": "invalid",
+              "reasons": [
+                "invalid_mapping_endpoint_kind"
+              ]
+            }
+          ]
+        },
+        "search": {
+          "hit_ids": [
+            "std"
+          ],
+          "hit_scores": [
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [
+            {
+              "qualification": "산업안전기사",
+              "category": "insufficient",
+              "evidence_ids": [
+                "std"
+              ]
+            }
+          ],
+          "evidence_ids": [
+            "std"
+          ]
+        }
+      }
+    },
+    {
+      "name": "cyclic_reference",
+      "evidence": [
+        {
+          "id": "std",
+          "kind": "standard",
+          "title": "산업 안전 기준",
+          "text": "산업 안전 기준",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "law",
+          "kind": "law",
+          "title": "산업 안전 관리 변경",
+          "text": "산업 안전 관리 변경",
+          "qualification": null,
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "change_confirmed": true
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "map",
+          "kind": "mapping",
+          "title": "안전 기준 연결",
+          "text": "안전 기준 연결",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "confirmation": "confirmed",
+            "relation": "direct",
+            "standard_evidence_ids": [
+              "map2"
+            ],
+            "law_evidence_ids": [
+              "law"
+            ]
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "map2",
+          "kind": "mapping",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "standard_evidence_ids": [
+              "map"
+            ],
+            "law_evidence_ids": [
+              "law"
+            ]
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전",
+        "qualification": "산업안전기사"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "law",
+            "std"
+          ],
+          "statuses": {
+            "law": "current",
+            "map": "unknown",
+            "map2": "invalid",
+            "std": "current"
+          },
+          "excluded": [
+            {
+              "id": "map",
+              "status": "unknown",
+              "reasons": [
+                "cyclic_evidence_reference"
+              ]
+            },
+            {
+              "id": "map2",
+              "status": "invalid",
+              "reasons": [
+                "invalid_mapping_endpoint_kind"
+              ]
+            }
+          ]
+        },
+        "search": {
+          "hit_ids": [
+            "std"
+          ],
+          "hit_scores": [
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [],
+          "insufficient": [
+            {
+              "qualification": "산업안전기사",
+              "category": "insufficient",
+              "evidence_ids": [
+                "std"
+              ]
+            }
+          ],
+          "evidence_ids": [
+            "std"
+          ]
+        }
+      }
+    },
+    {
+      "name": "announced_extension_not_effective",
+      "evidence": [
+        {
+          "id": "std",
+          "kind": "standard",
+          "title": "안전 기준",
+          "text": "안전 기준",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {},
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "expiry",
+          "kind": "sunset",
+          "title": "안전 기준 적용기한",
+          "text": "안전 기준 적용기한",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-01-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "event_type": "standard_expiry",
+            "event_date": "2026-02-11",
+            "confirmation": "confirmed",
+            "target_evidence_ids": [
+              "std"
+            ]
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        },
+        {
+          "id": "extension",
+          "kind": "sunset",
+          "title": "안전 관리",
+          "text": "안전 관리",
+          "qualification": "산업안전기사",
+          "grade": "기사",
+          "published_date": "2026-01-01",
+          "effective_start": "2026-03-01",
+          "effective_end": null,
+          "review_required": false,
+          "review_reasons": [],
+          "metadata": {
+            "event_type": "standard_expiry",
+            "event_date": "2027-02-11",
+            "confirmation": "confirmed",
+            "target_evidence_ids": [
+              "std"
+            ],
+            "resolves_event_ids": [
+              "expiry"
+            ]
+          },
+          "source": {
+            "file": "fixture.json",
+            "page": 1,
+            "official_url": "https://www.law.go.kr/"
+          }
+        }
+      ],
+      "request": {
+        "as_of_date": "2026-02-11",
+        "query": "안전",
+        "qualification": "산업안전기사"
+      },
+      "expected": {
+        "filter": {
+          "ids": [
+            "expiry",
+            "extension",
+            "std"
+          ],
+          "statuses": {
+            "expiry": "current",
+            "extension": "upcoming",
+            "std": "current"
+          },
+          "excluded": []
+        },
+        "search": {
+          "hit_ids": [
+            "expiry",
+            "extension",
+            "std"
+          ],
+          "hit_scores": [
+            7.09861229,
+            7.09861229,
+            7.09861229
+          ]
+        },
+        "rank": {
+          "ranked": [
+            {
+              "qualification": "산업안전기사",
+              "category": "urgent_review",
+              "evidence_ids": [
+                "expiry",
+                "extension",
+                "std"
+              ],
+              "confirmed_change_count": 0,
+              "upcoming_change_count": 0
+            }
+          ],
+          "insufficient": [],
+          "evidence_ids": [
+            "expiry",
+            "extension",
+            "std"
+          ]
+        }
+      }
+    }
+  ]
+}
